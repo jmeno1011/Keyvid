@@ -8,6 +8,7 @@ const currentHost = document.getElementById('currentHost');
 const toggleSite = document.getElementById('toggleSite');
 const toggleList = document.getElementById('toggleList');
 const siteList = document.getElementById('siteList');
+const siteCopyFeedback = document.getElementById('siteCopyFeedback');
 const emptyList = document.getElementById('emptyList');
 const currentBadge = document.getElementById('currentBadge');
 const manualSiteForm = document.getElementById('manualSiteForm');
@@ -216,6 +217,7 @@ function getSiteIcon(site) {
 
 function renderSiteList() {
   siteList.innerHTML = '';
+  siteCopyFeedback.textContent = '';
   emptyList.classList.toggle('visible', allowedSites.length === 0);
   siteListOpen = allowedSites.length > 0 && siteListOpen;
   siteList.classList.toggle('open', siteListOpen);
@@ -225,6 +227,7 @@ function renderSiteList() {
   toggleList.disabled = allowedSites.length === 0;
 
   for (const site of allowedSites) {
+    const displayPattern = formatSitePatternForDisplay(site);
     const item = document.createElement('div');
     item.className = 'site-item';
 
@@ -235,7 +238,25 @@ function renderSiteList() {
 
     const name = document.createElement('span');
     name.className = 'site-name';
-    name.textContent = formatSitePatternForDisplay(site);
+    name.textContent = displayPattern;
+
+    const copy = document.createElement('button');
+    copy.className = 'copy-site';
+    copy.type = 'button';
+    copy.title = `Copy ${displayPattern}`;
+    copy.setAttribute('aria-label', copy.title);
+    copy.textContent = '⧉';
+    copy.addEventListener('click', async () => {
+      siteCopyFeedback.textContent = '';
+      let message;
+      try {
+        await navigator.clipboard.writeText(displayPattern);
+        message = 'Site address copied.';
+      } catch {
+        message = 'Could not copy the site address.';
+      }
+      if (copy.isConnected) siteCopyFeedback.textContent = message;
+    });
 
     const edit = document.createElement('button');
     edit.className = 'edit-site';
@@ -245,7 +266,7 @@ function renderSiteList() {
     edit.textContent = '✎';
     edit.addEventListener('click', () => {
       editingSite = site;
-      manualSiteInput.value = formatSitePatternForDisplay(site);
+      manualSiteInput.value = displayPattern;
       manualSiteInput.focus();
       manualSiteSubmit.textContent = 'Save';
       manualSiteCancel.classList.add('visible');
@@ -265,7 +286,7 @@ function renderSiteList() {
       saveSites(allowedSites.filter(allowedSite => allowedSite !== site));
     });
 
-    item.append(icon, name, edit, remove);
+    item.append(icon, name, copy, edit, remove);
     siteList.appendChild(item);
   }
 }

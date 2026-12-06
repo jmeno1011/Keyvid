@@ -341,7 +341,7 @@
 
     .site-item {
       display: grid;
-      grid-template-columns: auto 1fr auto auto;
+      grid-template-columns: auto 1fr auto auto auto;
       align-items: center;
       gap: 10px;
       min-height: 39px;
@@ -363,6 +363,7 @@
       white-space: nowrap;
     }
 
+    .copy-site,
     .edit-site,
     .remove-site {
       display: inline-grid;
@@ -379,11 +380,13 @@
       box-shadow: none;
     }
 
+    .copy-site,
     .edit-site {
       color: #cbd5e1;
       font-size: 16px;
     }
 
+    .copy-site:hover,
     .edit-site:hover {
       color: #fff;
       background: rgba(255,255,255,0.08);
@@ -392,6 +395,15 @@
     .remove-site:hover {
       color: #fff;
       background: rgba(239,68,68,0.16);
+    }
+
+    .site-copy-feedback {
+      color: var(--dim);
+      font-size: 12px;
+    }
+
+    .site-copy-feedback:not(:empty) {
+      margin-top: 6px;
     }
 
     .empty {
@@ -647,6 +659,7 @@
         <button id="toggleList" type="button" aria-expanded="false">Show</button>
       </div>
       <div class="site-list" id="siteList" aria-hidden="true"></div>
+      <div class="site-copy-feedback" id="siteCopyFeedback" role="status"></div>
       <div class="empty" id="emptyList">No registered sites yet. Add the current site to enable shortcuts there.</div>
     </section>
 
