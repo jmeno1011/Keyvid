@@ -2,7 +2,7 @@
 
 KeyVid is a Chrome extension for controlling online videos with keyboard shortcuts on sites you choose.
 
-Current version: `1.5.0`
+Current version: `1.6.1`
 
 ## What It Does
 
@@ -77,9 +77,8 @@ KeyVid uses the following permissions:
 
 - `activeTab`: reads the current tab URL in the popup so the current site can be added or removed.
 - `storage`: saves registered sites and popup settings locally in the browser.
-- `scripting`: supports extension behavior for video keyboard control.
 
-The content script is declared for all URLs so it can check whether a page matches a registered site. Video controls remain disabled unless the current site matches the user's local allow list.
+Chrome loads the content script on HTTP and HTTPS pages so KeyVid can check whether each page matches a locally registered site. KeyVid activates video controls only on matching pages. Only `youtube.com`, its subdomains, and `youtu.be` can load the web-accessible YouTube bridge.
 
 ## Privacy
 

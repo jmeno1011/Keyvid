@@ -57,14 +57,11 @@ KeyVid has one narrow purpose: it lets users control HTML5 video playback on web
 ### activeTab justification
 KeyVid uses `activeTab` to read the current tab URL in the popup so the user can register or remove the site they are viewing. It does not access tabs for unrelated purposes.
 
-### scripting justification
-KeyVid uses `scripting` for the extension behavior needed to support video keyboard controls on pages. The video-control logic only activates on registered sites.
-
 ### storage justification
-KeyVid uses `storage` to save the user's list of registered websites locally in the browser so the extension only works on approved sites.
+KeyVid uses `storage` to keep the user's registered site list, seek interval, and indicator position in local browser storage and apply changes to open pages.
 
 ### host permission justification
-KeyVid's content script is declared for all URLs so it can detect whether the current site is registered, but the video-control logic remains disabled unless the hostname matches the user's locally stored approved site list. KeyVid does not use host access for unrelated tracking, analytics, or browsing data collection.
+Users can register any HTTP or HTTPS site. Chrome loads KeyVid's content script on those pages so shortcuts can activate automatically when a page matches the user's locally stored site patterns. The YouTube volume and mute bridge is available only to `youtube.com`, its subdomains, and `youtu.be`.
 
 ## File Inventory
 
@@ -88,7 +85,7 @@ KeyVid's content script is declared for all URLs so it can detect whether the cu
   "category": "Accessibility",
   "status": "Published",
   "platform": "Chrome Extension",
-  "version": "1.5.0",
+  "version": "1.6.1",
   "language": "English",
   "description": "Controls HTML5 video playback with keyboard shortcuts on registered websites.",
   "longDescription": "KeyVid is a lightweight browser extension that lets users control HTML5 video playback with keyboard shortcuts on websites they register. Users can add the current site, manually enter a site URL, edit registered sites, remove registered sites, show or hide the registered site list, configure the seek interval, and choose the on-screen indicator position. It runs locally in the browser, stores only approved site patterns and user settings in local storage, and does not send user data to external servers.",
@@ -119,7 +116,7 @@ KeyVid's content script is declared for all URLs so it can detect whether the cu
       },
       {
         "title": "5. Permissions",
-        "body": "KeyVid uses minimum browser permissions needed to read the current tab URL in the popup, inject its content script on approved sites, and store the user's registered website list and settings locally."
+        "body": "KeyVid reads the current tab URL when the user opens the popup and stores registered sites and settings in local browser storage. Chrome loads the content script on HTTP and HTTPS pages. Video shortcuts activate only when the page matches a site pattern the user has registered."
       },
       {
         "title": "6. Children's Privacy",
